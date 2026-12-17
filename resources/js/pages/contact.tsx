@@ -59,6 +59,12 @@ export default function Contact() {
             icon: Phone,
             color: 'bg-secondary'
         }] : []),
+        ...(settings.phone_2 ? [{
+            title: isRtl ? 'رقم الهاتف' : 'Phone Number',
+            value: settings.phone_2,
+            icon: Phone,
+            color: 'bg-secondary'
+        }] : []),
         ...(address ? [{
             title: isRtl ? 'موقعنا' : 'Our Office',
             value: address,
@@ -115,7 +121,7 @@ export default function Contact() {
 
                             {settings.whatsapp_number && (
                                 <a
-                                    href={`https://api.whatsapp.com/send?phone=${settings.whatsapp_number}`}
+                                    href={`https://wa.me/${settings.whatsapp_number.replace(/\D/g, '')}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="p-6 rounded-[2.5rem] bg-emerald-50 border border-emerald-100 flex items-center gap-4 hover:bg-emerald-100 transition-colors"
