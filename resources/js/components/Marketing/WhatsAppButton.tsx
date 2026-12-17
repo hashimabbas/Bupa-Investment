@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
 
     if (!settings.whatsapp_number) return null;
 
-    // wa.me accepts digits only — strip "+", spaces, dashes, parentheses.
+    // The link accepts digits only — strip "+", spaces, dashes, parentheses.
     const phone = settings.whatsapp_number.replace(/\D/g, '');
     if (!phone) return null;
 
@@ -18,7 +18,10 @@ export default function WhatsAppButton() {
         ? 'مرحباً بوبا، أود التواصل معكم بخصوص منتجاتكم وخدماتكم.'
         : 'Hello Bupa, I\'d like to get in touch regarding your products and services.';
 
-    const href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    // api.whatsapp.com, not wa.me: both are official click-to-chat links and
+    // both deep-link into the app, but the short wa.me domain is routinely
+    // blocked at the DNS layer by ISPs and filters, which fails as dnsNotFound.
+    const href = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
 
     // Fire-and-forget tracking. Never awaited, so navigation is never delayed
     // and the browser keeps treating the click as a direct user action.
