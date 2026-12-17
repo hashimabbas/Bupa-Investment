@@ -25,6 +25,21 @@ interface NavItem {
     active: boolean;
 }
 
+/**
+ * Modules parked until the client settles payment.
+ *
+ * Nothing is deleted: the routes, controllers, pages and permissions all stay
+ * in place. Remove a name from this list to bring its sidebar entry back.
+ */
+const HIDDEN_MODULES: string[] = [
+    'Partners',
+    'Services & Solutions',
+    'Medical Depts',
+    'Promotions',
+    'Hero Slider',
+    'Testimonials',
+];
+
 interface AdminSidebarProps {
     isOpen: boolean;
     setIsOpen: (open: boolean) => void;
@@ -109,7 +124,7 @@ export function AdminSidebar({ isOpen, setIsOpen }: AdminSidebarProps) {
             active: route().current('admin.settings.*'),
             show: canManageSettings
         },
-    ].filter(item => item.show);
+    ].filter(item => item.show && !HIDDEN_MODULES.includes(item.name));
 
     return (
         <aside
@@ -120,10 +135,10 @@ export function AdminSidebar({ isOpen, setIsOpen }: AdminSidebarProps) {
             <div className="p-6 flex items-center justify-between border-b border-slate-100 shrink-0">
                 <div className={`flex items-center gap-3 transition-opacity duration-300 ${!isOpen && 'lg:opacity-0'}`}>
                     <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
-                        <span className="font-black text-xl">T</span>
+                        <span className="font-black text-xl">B</span>
                     </div>
                     <div className="flex flex-col whitespace-nowrap">
-                        <span className="font-black text-slate-900 tracking-tight">TERMA</span>
+                        <span className="font-black text-slate-900 tracking-tight">BUPA</span>
                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Admin Panel</span>
                     </div>
                 </div>

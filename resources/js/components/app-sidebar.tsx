@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid, Globe2, Users } from 'lucide-react';
+import { BookOpen, Folder, LayoutGrid, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -13,11 +13,12 @@ const mainNavItems: NavItem[] = [
         url: route('dashboard'),
         icon: LayoutGrid,
     },
-    {
-        title: 'Partners',
-        url: route('admin.partners.index'),
-        icon: Globe2,
-    },
+    // Parked until the client settles payment — see HIDDEN_MODULES in admin-sidebar.tsx.
+    // {
+    //     title: 'Partners',
+    //     url: route('admin.partners.index'),
+    //     icon: Globe2,
+    // },
     {
         title: 'Specialties',
         url: route('admin.specialties.index'),

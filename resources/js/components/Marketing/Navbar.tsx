@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { Menu, X, Globe, PhoneCall, UserCircle2, LayoutDashboard, LogIn, UserPlus } from 'lucide-react';
+import { Menu, X, Globe, PhoneCall, LayoutDashboard, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -97,28 +97,12 @@ export default function Navbar() {
                                 </Button>
                             </Link>
                         ) : (
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button className="rounded-full px-8 bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 gap-2 h-11 font-bold group">
-                                        <UserCircle2 className="w-4 h-4" />
-                                        <span>{isRtl ? 'بوابة العملاء' : 'Client Portal'}</span>
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="rounded-2xl border-slate-100 shadow-2xl w-56 p-2">
-                                    <DropdownMenuItem className="rounded-xl p-0">
-                                        <Link href={route('login')} className="flex items-center gap-3 w-full px-4 py-3 font-bold text-slate-700">
-                                            <LogIn className="w-4 h-4 text-primary" />
-                                            {isRtl ? 'تسجيل الدخول' : 'Client Login'}
-                                        </Link>
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem className="rounded-xl p-0 mt-1 bg-primary/5">
-                                        <Link href={route('client.register')} className="flex items-center gap-3 w-full px-4 py-3 font-black text-primary">
-                                            <UserPlus className="w-4 h-4" />
-                                            {isRtl ? 'إنشاء حساب منشأة' : 'Register Hospital'}
-                                        </Link>
-                                    </DropdownMenuItem>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                            <Link href={route('login')}>
+                                <Button className="rounded-full px-8 bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 gap-2 h-11 font-bold group">
+                                    <LogIn className="w-4 h-4" />
+                                    <span>{isRtl ? 'دخول لوحة التحكم' : 'Dashboard Login'}</span>
+                                </Button>
+                            </Link>
                         )}
                     </div>
 
@@ -154,20 +138,12 @@ export default function Navbar() {
                                 </Button>
                             </Link>
                         ) : (
-                            <>
-                                <Link href={route('login')} onClick={() => setIsMobileMenuOpen(false)}>
-                                    <Button variant="outline" className="w-full rounded-xl border-primary text-primary font-bold h-12 gap-2">
-                                        <LogIn className="w-5 h-5" />
-                                        {isRtl ? 'تسجيل الدخول' : 'Client Login'}
-                                    </Button>
-                                </Link>
-                                <Link href={route('client.register')} onClick={() => setIsMobileMenuOpen(false)}>
-                                    <Button className="w-full rounded-xl bg-primary text-white font-bold h-12 gap-2">
-                                        <UserPlus className="w-5 h-5" />
-                                        {isRtl ? 'إنشاء حساب جديد' : 'Create New Account'}
-                                    </Button>
-                                </Link>
-                            </>
+                            <Link href={route('login')} onClick={() => setIsMobileMenuOpen(false)}>
+                                <Button className="w-full rounded-xl bg-primary text-white font-bold h-12 gap-2">
+                                    <LogIn className="w-5 h-5" />
+                                    {isRtl ? 'دخول لوحة التحكم' : 'Dashboard Login'}
+                                </Button>
+                            </Link>
                         )}
                         <div className="flex gap-4">
                             <Link href="/lang/en" className={`flex-1 text-center py-2 rounded-lg ${locale === 'en' ? 'bg-primary text-white' : 'bg-muted'}`}>EN</Link>

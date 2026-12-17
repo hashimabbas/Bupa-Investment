@@ -43,9 +43,9 @@ export default function ClientPortalCTA() {
 
                             <div className="flex flex-col gap-6 pt-4">
                                 <div className="flex flex-wrap gap-4">
-                                    <Link href={route('client.register')}>
+                                    <Link href={route('login')}>
                                         <Button className="h-14 px-10 rounded-2xl bg-primary text-white font-black text-lg shadow-xl shadow-primary/20 hover:scale-105 transition-all gap-3">
-                                            {isRtl ? 'سجل منشأتك الآن' : 'Register Your Facility'}
+                                            {isRtl ? 'دخول لوحة التحكم' : 'Dashboard Login'}
                                             {isRtl ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
                                         </Button>
                                     </Link>
@@ -53,13 +53,6 @@ export default function ClientPortalCTA() {
                                         <Button variant="outline" className="h-14 px-10 rounded-2xl bg-primary border-white/20 text-white  font-bold text-lg">
                                             {isRtl ? 'تواصل معنا' : 'Contact Us'}
                                         </Button>
-                                    </Link>
-                                </div>
-
-                                <div className="flex items-center gap-3 text-slate-400 font-medium">
-                                    <span>{isRtl ? 'لديك حساب بالفعل؟' : 'Already have an account?'}</span>
-                                    <Link href={route('login')} className="text-primary font-black hover:underline transition-all">
-                                        {isRtl ? 'تسجيل دخول العملاء' : 'Client Login'}
                                     </Link>
                                 </div>
                             </div>
